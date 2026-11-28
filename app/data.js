@@ -1,91 +1,111 @@
 // NusaStat — Statistik Indonesia. One job: every figure the site shows,
 // each with its source and year. All figures are official BPS (Statistics
 // Indonesia) releases unless noted otherwise. Values are the latest
-// available at build time (2024, some 2025); the year filter only switches
+// available at build time (2025); the year filter only switches
 // between years the data actually has.
 export const META = {
   country: 'Indonesia',
   updated: 'November 2026',
+  dataYear: '2025',
   note: 'Angka resmi Badan Pusat Statistik (BPS) kecuali disebutkan lain.',
 };
 
 export const KPIS = [
   {
-    id: 'penduduk', label: 'Penduduk', value: '281,6', unit: 'juta jiwa',
-    delta: '▲ +1,04% vs 2023', tone: 'neutral',
-    note: 'Hasil proyeksi penduduk pertengahan tahun 2024',
-    source: 'BPS, Proyeksi Penduduk 2024', route: '#/penduduk',
+    id: 'penduduk', label: 'Penduduk', value: '284,4', unit: 'juta jiwa',
+    delta: '▲ +1,01% vs 2024', tone: 'neutral',
+    note: 'Hasil proyeksi penduduk pertengahan tahun 2025',
+    source: 'BPS, Proyeksi Penduduk 2025', route: '#/penduduk',
   },
   {
-    id: 'pdb', label: 'PDB nominal', value: '22.139', unit: 'Rp triliun',
-    delta: '▲ +5,03% (tumbuh, 2024)', tone: 'good',
-    note: 'PDB atas dasar harga berlaku, 2024',
-    source: 'BPS, PDB 2024', route: '#/ekonomi',
+    id: 'pdb', label: 'PDB nominal', value: '23.821', unit: 'Rp triliun',
+    delta: '▲ +7,60% vs 2024 (nominal)', tone: 'good',
+    note: 'PDB atas dasar harga berlaku, 2025',
+    source: 'BPS, PDB 2025', route: '#/ekonomi',
   },
   {
-    id: 'inflasi', label: 'Inflasi', value: '1,57', unit: '% (yoy)',
-    delta: '▼ turun dari 2,61% (2023)', tone: 'neutral',
-    note: 'Inflasi tahun kalender 2024',
-    source: 'BPS, Inflasi 2024', route: '#/ekonomi',
+    id: 'inflasi', label: 'Inflasi', value: '2,92', unit: '% (yoy)',
+    delta: '▲ naik dari 1,57% (2024)', tone: 'neutral',
+    note: 'Inflasi tahun kalender 2025',
+    source: 'BPS, Inflasi 2025', route: '#/ekonomi',
   },
   {
-    id: 'tpt', label: 'Pengangguran terbuka', value: '4,91', unit: '%',
-    delta: '▼ turun dari 5,32% (Agu 2023)', tone: 'good',
-    note: 'Tingkat Pengangguran Terbuka, Agustus 2024',
-    source: 'BPS, Sakernas Agustus 2024', route: '#/tenaga-kerja',
+    id: 'tpt', label: 'Pengangguran terbuka', value: '4,85', unit: '%',
+    delta: '▼ turun dari 4,91% (Agu 2024)', tone: 'good',
+    note: 'Tingkat Pengangguran Terbuka, Agustus 2025',
+    source: 'BPS, Sakernas Agustus 2025', route: '#/tenaga-kerja',
   },
   {
-    id: 'kemiskinan', label: 'Kemiskinan', value: '8,57', unit: '%',
-    delta: '▼ turun dari 9,03% (Mar 2024)', tone: 'good',
-    note: '24,06 juta penduduk miskin, September 2024',
-    source: 'BPS, Kemiskinan September 2024', route: '#/sosial',
+    id: 'kemiskinan', label: 'Kemiskinan', value: '8,25', unit: '%',
+    delta: '▼ turun dari 8,47% (Mar 2025)', tone: 'good',
+    note: '23,36 juta penduduk miskin, September 2025',
+    source: 'BPS, Kemiskinan September 2025', route: '#/sosial',
   },
   {
-    id: 'ipm', label: 'Indeks Pembangunan Manusia', value: '75,02', unit: 'poin',
-    delta: '▲ +0,63 poin vs 2023', tone: 'good',
-    note: 'IPM 2024 — kategori tinggi',
-    source: 'BPS, IPM 2024', route: '#/sosial',
+    id: 'ipm', label: 'Indeks Pembangunan Manusia', value: '75,90', unit: 'poin',
+    delta: '▲ +0,88 poin vs 2024', tone: 'good',
+    note: 'IPM 2025 — kategori tinggi',
+    source: 'BPS, IPM 2025', route: '#/sosial',
   },
 ];
 
-// 5-year series, 2020-2024. Used by the year filter and the charts.
+// 6-year series, 2020-2025. Used by the year filter and the charts.
 export const SERIES = {
   penduduk: {
     label: 'Penduduk (juta jiwa)', source: 'BPS, Proyeksi Penduduk',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [270.2, 272.7, 275.8, 278.7, 281.6],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [270.2, 272.7, 275.8, 278.7, 281.6, 284.4],
     changeLabels: true,
   },
   pdbTumbuh: {
     label: 'Pertumbuhan PDB (% yoy)', source: 'BPS, PDB',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [-2.07, 3.7, 5.31, 5.05, 5.03],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [-2.07, 3.7, 5.31, 5.05, 5.03, 5.11],
     decimals: 2,
   },
   inflasi: {
     label: 'Inflasi tahun kalender (% yoy)', source: 'BPS, Inflasi',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [1.68, 1.87, 5.51, 2.61, 1.57],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [1.68, 1.87, 5.51, 2.61, 1.57, 2.92],
+    decimals: 2,
   },
   tpt: {
     label: 'Pengangguran terbuka, Agustus (%)', source: 'BPS, Sakernas',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [7.07, 6.49, 5.86, 5.32, 4.91],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [7.07, 6.49, 5.86, 5.32, 4.91, 4.85],
+    decimals: 2,
   },
   kemiskinan: {
     label: 'Kemiskinan, September/Maret (%)', source: 'BPS, Kemiskinan',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [10.19, 9.71, 9.57, 9.36, 8.57],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [10.19, 9.71, 9.57, 9.36, 8.57, 8.25],
+    decimals: 2,
   },
   ekspor: {
     label: 'Ekspor (miliar USD)', source: 'BPS, Statistik Perdagangan',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [163.19, 231.61, 291.9, 258.82, 264.7],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [163.19, 231.61, 291.9, 258.82, 266.53, 282.91],
+    decimals: 2,
   },
   impor: {
     label: 'Impor (miliar USD)', source: 'BPS, Statistik Perdagangan',
-    years: [2020, 2021, 2022, 2023, 2024],
-    values: [141.57, 196.19, 237.52, 221.89, 233.66],
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [141.57, 196.19, 237.52, 221.89, 235.2, 241.86],
+    decimals: 2,
+  },
+  // Dihitung dari ekspor minus impor (seri terverifikasi di atas).
+  neraca: {
+    label: 'Neraca perdagangan (miliar USD)', source: 'BPS, Statistik Perdagangan (dihitung)',
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    values: [21.62, 35.42, 54.38, 36.93, 31.33, 41.05],
+    decimals: 2,
+  },
+  // IPM 2023 = 75,02 − 0,63 (delta vs 2023, BPS IPM 2024) — aritmetika dari angka terverifikasi.
+  ipm: {
+    label: 'IPM (poin)', source: 'BPS, IPM',
+    years: [2023, 2024, 2025],
+    values: [74.39, 75.02, 75.90],
+    decimals: 2,
   },
 };
 
@@ -100,7 +120,7 @@ export const PROVINSI = [
 export const USIA = [
   { label: '0–14 tahun', value: 24.5, color: '#0e5e46' },
   { label: '15–64 tahun', value: 68.5, color: '#d97706' },
-  { label: '65+ tahun', value: 7.0, color: '#2563eb' },
+  { label: '65+ tahun', value: 7.0, color: '#64748b' },
 ];
 
 export const SEKTOR_PDB = [
@@ -121,44 +141,45 @@ export const KOMODITAS_EKSPOR = [
 ];
 
 export const SOSIAL = [
-  { label: 'Indeks Pembangunan Manusia (IPM)', value: '75,02', year: 2024, source: 'BPS, IPM 2024' },
-  { label: 'Umur harapan hidup', value: '74,15 tahun', year: 2024, source: 'BPS, IPM 2024' },
-  { label: 'Rata-rata lama sekolah', value: '8,85 tahun', year: 2024, source: 'BPS, IPM 2024' },
-  { label: 'Harapan lama sekolah', value: '13,21 tahun', year: 2024, source: 'BPS, IPM 2024' },
-  { label: 'Rasio gini', value: '0,379', year: 2024, source: 'BPS, Gini Maret 2024' },
-  { label: 'Penduduk miskin', value: '24,06 juta jiwa (8,57%)', year: 2024, source: 'BPS, Kemiskinan September 2024' },
+  { label: 'Indeks Pembangunan Manusia (IPM)', value: '75,90', year: 2025, source: 'BPS, IPM 2025' },
+  { label: 'Umur harapan hidup', value: '74,47 tahun', year: 2025, source: 'BPS, IPM 2025' },
+  { label: 'Rata-rata lama sekolah', value: '9,07 tahun', year: 2025, source: 'BPS, IPM 2025' },
+  { label: 'Harapan lama sekolah', value: '13,30 tahun', year: 2025, source: 'BPS, IPM 2025' },
+  { label: 'Rasio gini', value: '0,363', year: 2025, source: 'BPS, Gini September 2025' },
+  { label: 'Penduduk miskin', value: '23,36 juta jiwa (8,25%)', year: 2025, source: 'BPS, Kemiskinan September 2025' },
   { label: 'Penduduk perkotaan', value: '58,6% dari total', year: 2024, source: 'BPS, Proyeksi Penduduk 2024' },
-  { label: 'Kepadatan penduduk', value: '148 jiwa/km²', year: 2024, source: 'BPS, dihitung dari luas daratan 1,9 juta km²' },
+  { label: 'Kepadatan penduduk', value: '150 jiwa/km²', year: 2025, source: 'BPS, dihitung dari luas daratan 1,9 juta km²' },
 ];
 
 export const TENAGA_KERJA = [
-  { label: 'Angkatan kerja', value: '152,11 juta orang', year: 2024, source: 'BPS, Sakernas Agustus 2024' },
-  { label: 'Penduduk bekerja', value: '144,64 juta orang', year: 2024, source: 'BPS, Sakernas Agustus 2024' },
-  { label: 'Pengangguran terbuka (TPT)', value: '4,91%', year: 2024, source: 'BPS, Sakernas Agustus 2024' },
-  { label: 'Pekerja informal', value: '58,85% dari yang bekerja', year: 2024, source: 'BPS, Sakernas Agustus 2024' },
-  { label: 'Pekerja formal', value: '41,15% dari yang bekerja', year: 2024, source: 'BPS, Sakernas Agustus 2024' },
+  { label: 'Angkatan kerja', value: '154,00 juta orang', year: 2025, source: 'BPS, Sakernas Agustus 2025' },
+  { label: 'Penduduk bekerja', value: '146,54 juta orang', year: 2025, source: 'BPS, Sakernas Agustus 2025' },
+  { label: 'Pengangguran', value: '7,46 juta orang', year: 2025, source: 'BPS, Sakernas Agustus 2025' },
+  { label: 'Pengangguran terbuka (TPT)', value: '4,85%', year: 2025, source: 'BPS, Sakernas Agustus 2025' },
+  { label: 'Penduduk usia kerja', value: '218,17 juta orang', year: 2025, source: 'BPS, Sakernas Agustus 2025' },
 ];
 
 export const UPDATES = [
-  { date: 'Jan 2025', text: 'BPS merilis angka kemiskinan September 2024: 8,57% — turun 0,46 poin dari Maret 2024 (9,03%), terendah sepanjang sejarah pencatatan.', route: '#/sosial' },
-  { date: 'Nov 2024', text: 'Pengangguran terbuka Agustus 2024 sebesar 4,91% — turun 0,41 poin dari Agustus 2023 (5,32%).', route: '#/tenaga-kerja' },
-  { date: 'Feb 2025', text: 'PDB 2024 tumbuh 5,03%; PDB per kapita mencapai Rp78,6 juta (sekitar US$4.960).', route: '#/ekonomi' },
-  { date: 'Nov 2024', text: 'IPM 2024 mencapai 75,02 — naik 0,63 poin dari 2023; umur harapan hidup 74,15 tahun.', route: '#/sosial' },
+  { date: 'Feb 2026', text: 'BPS merilis pertumbuhan ekonomi 2025: 5,11%; PDB nominal Rp23.821,1 triliun; PDB per kapita US$5.083,4.', route: '#/ekonomi' },
+  { date: 'Feb 2026', text: 'Kemiskinan September 2025: 8,25% (23,36 juta jiwa) — turun dari 8,47% (Mar 2025), terendah sepanjang sejarah pencatatan.', route: '#/sosial' },
+  { date: 'Nov 2025', text: 'Pengangguran terbuka Agustus 2025 sebesar 4,85% — turun dari 4,91% (Agu 2024).', route: '#/tenaga-kerja' },
+  { date: 'Nov 2025', text: 'IPM 2025 mencapai 75,90 — naik 0,88 poin dari 2024; umur harapan hidup 74,47 tahun.', route: '#/sosial' },
+  { date: 'Feb 2026', text: 'Ekspor 2025 mencapai rekor US$282,91 miliar; neraca perdagangan surplus US$41,05 miliar — naik dari US$31,33 miliar (2024).', route: '#/perdagangan' },
 ];
 
 // Search index: every indicator the site covers, with its page.
 export const SEARCH_INDEX = [
   ...KPIS.map((k) => ({ label: k.label, detail: `${k.value} ${k.unit} — ${k.source}`, route: k.route })),
-  { label: 'Pertumbuhan PDB 2024', detail: '5,03% (yoy) — BPS, PDB 2024', route: '#/ekonomi' },
-  { label: 'PDB per kapita 2024', detail: 'Rp78,6 juta (US$4.960) — BPS, PDB 2024', route: '#/ekonomi' },
-  { label: 'Ekspor 2024', detail: 'US$264,70 miliar — BPS, Statistik Perdagangan', route: '#/perdagangan' },
-  { label: 'Impor 2024', detail: 'US$233,66 miliar — BPS, Statistik Perdagangan', route: '#/perdagangan' },
-  { label: 'Neraca perdagangan 2024', detail: 'Surplus US$31,04 miliar — BPS', route: '#/perdagangan' },
+  { label: 'Pertumbuhan PDB 2025', detail: '5,11% (yoy) — BPS, PDB 2025', route: '#/ekonomi' },
+  { label: 'PDB per kapita 2025', detail: 'Rp83,7 juta (US$5.083,4) — BPS, PDB 2025', route: '#/ekonomi' },
+  { label: 'Ekspor 2025', detail: 'US$282,91 miliar — BPS, Statistik Perdagangan', route: '#/perdagangan' },
+  { label: 'Impor 2025', detail: 'US$241,86 miliar — BPS, Statistik Perdagangan', route: '#/perdagangan' },
+  { label: 'Neraca perdagangan 2025', detail: 'Surplus US$41,05 miliar — BPS', route: '#/perdagangan' },
   { label: 'Batu bara (ekspor terbesar)', detail: 'US$44,9 miliar — BPS, 2024', route: '#/perdagangan' },
   { label: 'Penduduk Jawa Barat', detail: '50,3 juta jiwa — BPS, Proyeksi 2024', route: '#/penduduk' },
   { label: 'Penduduk perkotaan', detail: '58,6% dari total — BPS, 2024', route: '#/penduduk' },
-  { label: 'Rasio gini', detail: '0,379 — BPS, Maret 2024', route: '#/sosial' },
-  { label: 'Umur harapan hidup', detail: '74,15 tahun — BPS, IPM 2024', route: '#/sosial' },
-  { label: 'Angkatan kerja', detail: '152,11 juta orang — BPS, Sakernas Agustus 2024', route: '#/tenaga-kerja' },
+  { label: 'Rasio gini', detail: '0,363 — BPS, September 2025', route: '#/sosial' },
+  { label: 'Umur harapan hidup', detail: '74,47 tahun — BPS, IPM 2025', route: '#/sosial' },
+  { label: 'Angkatan kerja', detail: '154,00 juta orang — BPS, Sakernas Agustus 2025', route: '#/tenaga-kerja' },
   { label: 'Pekerja informal', detail: '58,85% dari yang bekerja — BPS, 2024', route: '#/tenaga-kerja' },
 ];
