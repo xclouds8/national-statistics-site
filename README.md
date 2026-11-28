@@ -8,14 +8,14 @@ Statistik Indonesia dari BPS — penduduk, ekonomi, ketenagakerjaan, sosial, dan
 
 ## Isi
 
-- **Beranda** — angka utama 2024, tren pertumbuhan PDB, dan rilis BPS terbaru.
-- **Penduduk** — jumlah, tren 2020–2024, struktur umur, lima provinsi terpadat.
+- **Beranda** — angka utama 2025, tren pertumbuhan PDB, dan rilis BPS terbaru.
+- **Penduduk** — jumlah, tren 2020–2025, struktur umur, lima provinsi terpadat.
 - **Ekonomi** — PDB, pertumbuhan, inflasi, dan sektor penggerak.
 - **Ketenagakerjaan** — pengangguran terbuka, angkatan kerja, pekerja formal/informal.
 - **Sosial & Kesehatan** — kemiskinan, IPM, pendidikan, dan kesehatan.
 - **Perdagangan** — ekspor, impor, neraca dagang, dan komoditas utama.
 
-Setiap angka disertai sumber dan tahunnya. Semua kontrol berfungsi: navigasi antar topik, filter tahun (2020–2024), alih grafik batang/garis, dan pencarian indikator.
+Setiap angka disertai sumber dan tahunnya. Semua kontrol berfungsi: navigasi antar topik, filter tahun (2020–2025), alih grafik batang/garis, pencarian indikator, dan unduh CSV per grafik.
 
 ## Menjalankan
 
@@ -27,7 +27,7 @@ Buka `app/index.html` di browser, atau layani folder `app/` dari server statis m
 - `app/data.js` — semua angka, lengkap dengan sumber dan tahun
 - `app/charts.js` — grafik SVG murni (batang, garis, donat)
 - `app/views.js` — halaman per topik
-- `app/main.js` — router hash, filter tahun, alih grafik, pencarian
+- `app/main.js` — router hash, filter tahun, alih grafik, pencarian, unduh CSV
 - `app/style.css` — seluruh tampilan
 - `main.ts` — entrypoint: menyalin `app/` + `screenshots/` ke `/output` dan menulis `dossier.json`
 - `vendor/makefun-frontend.ts` — pustaka dossier dari kit make.fun
