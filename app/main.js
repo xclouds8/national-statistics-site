@@ -11,7 +11,7 @@
 //
 // window.__shotReady is false while a page renders and true once it is on
 // screen, so a screenshot script knows when to capture.
-import { SEARCH_INDEX } from './data.js';
+import { META, SEARCH_INDEX, SERIES } from './data.js';
 import { NAV, homeView, pendudukView, ekonomiView, tenagaKerjaView, sosialView, perdaganganView, missingView } from './views.js';
 
 const app = document.getElementById('app');
@@ -21,7 +21,8 @@ const searchResults = document.getElementById('search-results');
 
 // One state object for the controls on the data pages. The year filter and
 // the chart toggle survive navigation; the route itself comes from the hash.
-const state = { year: 2024, chart: 'bar' };
+// Default year is the latest data year, so the site opens on current figures.
+const state = { year: Number(META.dataYear), chart: 'bar' };
 
 const ROUTES = {
   '#/': homeView,
@@ -76,8 +77,29 @@ function runSearch(q) {
   searchResults.classList.add('open');
 }
 
+// "Unduh CSV" buttons under charts: build the file in the browser from the
+// same series the chart draws — no network, no new file in the repo.
+function downloadCSV(key) {
+  const s = SERIES[key];
+  if (!s) return;
+  const lines = ['tahun,nilai', ...s.years.map((y, i) => `${y},${s.values[i]}`)];
+  const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nusastat-${key}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 // Controls live inside the rendered page, so wire them after every render.
 app.addEventListener('click', (event) => {
+  const csvBtn = event.target.closest('[data-csv]');
+  if (csvBtn) {
+    downloadCSV(csvBtn.dataset.csv);
+    return;
+  }
   const yearBtn = event.target.closest('[data-year]');
   if (yearBtn) {
     state.year = Number(yearBtn.dataset.year);
